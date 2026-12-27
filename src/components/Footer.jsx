@@ -10,19 +10,16 @@ export default function Footer({ onSelectCategory }) {
         <div>
           <AlieLogo variant="light" />
           <p className="text-[13.5px] leading-relaxed text-neutral-300 mt-4 max-w-xs">
-            Manufacturer &amp; retailer of premium men's Pathani suits, kurtas, Arbi thobes,
-            contemporary wear, and custom-tailored outfits in Mumbai.
+            Men's Pathani suits, kurtas, Arbi thobes, oversized tees, and custom tailoring in Jogeshwari West, Mumbai.
           </p>
           <div className="inline-flex items-center gap-1.5 mt-4 px-2.5 py-1 bg-white/10 text-amber-300 text-[12px] font-semibold tabular-nums">
             <Star className="h-3.5 w-3.5 fill-amber-300" />
-            {BUSINESS_INFO.rating.toFixed(1)} · {BUSINESS_INFO.totalReviews} Google Reviews
+            {BUSINESS_INFO.rating.toFixed(1)} ({BUSINESS_INFO.totalReviews} Google reviews)
           </div>
         </div>
 
         <div>
-          <h3 className="text-[12px] font-bold tracking-[0.16em] uppercase text-white mb-4">
-            Shop Collections
-          </h3>
+          <h3 className="text-[13px] font-semibold text-white mb-4">Collections</h3>
           <ul className="space-y-2.5 text-[13.5px]">
             {CATEGORIES.map((cat) => (
               <li key={cat.id}>
@@ -44,9 +41,7 @@ export default function Footer({ onSelectCategory }) {
         </div>
 
         <div>
-          <h3 className="text-[12px] font-bold tracking-[0.16em] uppercase text-white mb-4">
-            Flagship Store
-          </h3>
+          <h3 className="text-[13px] font-semibold text-white mb-4">Shop</h3>
           <ul className="space-y-3 text-[13.5px] text-neutral-300">
             <li className="flex items-start gap-2.5">
               <MapPin className="h-4 w-4 text-[#F0CFD3] shrink-0 mt-0.5" />
@@ -79,26 +74,24 @@ export default function Footer({ onSelectCategory }) {
         </div>
 
         <div>
-          <h3 className="text-[12px] font-bold tracking-[0.16em] uppercase text-white mb-4">
-            Hours &amp; Payments
-          </h3>
+          <h3 className="text-[13px] font-semibold text-white mb-4">Hours and payment</h3>
           <p className="text-[13.5px] text-neutral-300 leading-relaxed mb-3 tabular-nums">
-            Mon–Thu &amp; Sat: 11 AM – 10 PM
+            Mon to Thu, Sat: 11 AM to 10 PM
             <br />
-            Friday: 2 PM – 10 PM
+            Friday: 2 PM to 10 PM
             <br />
-            Sunday: 11:30 AM – 10 PM
+            Sunday: 11:30 AM to 10 PM
           </p>
           <p className="text-[12.5px] text-amber-200 font-medium">
-            In-Store: {BUSINESS_INFO.paymentNote}
+            In-store: {BUSINESS_INFO.paymentNote}
           </p>
         </div>
       </div>
 
       <div className="border-t border-white/15">
         <div className="max-w-[1380px] mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[12px] text-neutral-300">
-          <p>© {new Date().getFullYear()} {BUSINESS_INFO.fullName}. Demo storefront concept.</p>
-          <p>Sample pricing shown for client presentation · Real details sourced from Google.</p>
+          <p>© {new Date().getFullYear()} {BUSINESS_INFO.fullName}. Demo storefront.</p>
+          <p>Sample prices shown. Business details from Google.</p>
         </div>
       </div>
     </footer>

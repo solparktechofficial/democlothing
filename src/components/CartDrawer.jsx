@@ -10,6 +10,7 @@ export default function CartDrawer({
   onUpdateQty,
   onRemove,
   onClear,
+  onBrowseCatalog,
 }) {
   useDialogA11y(isOpen, onClose)
 
@@ -27,7 +28,7 @@ export default function CartDrawer({
     .join('\n')
 
   const whatsappUrl = `https://wa.me/${BUSINESS_INFO.phoneRaw}?text=${encodeURIComponent(
-    `Hello ALIE EARN THE LOOK! I'd like to reserve these items for store pickup:\n\n${whatsappSummary}\n\nEstimated Total: ₹${subtotal.toLocaleString('en-IN')}\nPlease confirm availability at your Jogeshwari West store.`
+    `Hello ALIE EARN THE LOOK! I'd like to reserve these items for store pickup:\n\n${whatsappSummary}\n\nEstimated total: ₹${subtotal.toLocaleString('en-IN')}\nPlease confirm availability at your Jogeshwari West shop.`
   )}`
 
   return (
@@ -38,37 +39,57 @@ export default function CartDrawer({
       <aside
         role="dialog"
         aria-modal="true"
-        aria-label="Shopping Bag"
-        className="animate-slide-in-right w-full max-w-md bg-[#FCFBFA] h-full flex flex-col shadow-[0_0_48px_rgba(20,18,19,0.22)]"
+        aria-label="Shopping bag"
+        className="animate-slide-in-right w-full max-w-md bg-[#FCFBFA] h-full flex flex-col shadow-[var(--shadow-modal)]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="px-6 h-16 border-b border-neutral-200 flex items-center justify-between">
+        {/* Header — destructive Clear bag sits far away from primary WhatsApp CTA (Tip 5) */}
+        <div className="px-6 h-16 border-b border-neutral-200 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <ShoppingBag className="h-4 w-4 text-[#4B1E22]" />
-            <h2 className="text-[13px] font-bold tracking-[0.12em] uppercase tabular-nums">
-              Your Bag ({items.reduce((a, b) => a + b.qty, 0)})
+            <h2 className="text-[14px] font-semibold tabular-nums">
+              Your bag ({items.reduce((a, b) => a + b.qty, 0)})
             </h2>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="h-10 w-10 flex items-center justify-center text-[#524B4D] hover:text-[#141213] cursor-pointer"
-            aria-label="Close bag"
-          >
-            <X className="h-5 w-5" />
-          </button>
+
+          <div className="flex items-center gap-2">
+            {items.length > 0 && (
+              <button
+                type="button"
+                onClick={onClear}
+                className="h-9 px-2.5 text-[12px] font-medium text-[#665E60] hover:text-red-700 cursor-pointer"
+              >
+                Clear bag
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              className="h-10 w-10 flex items-center justify-center text-[#524B4D] hover:text-[#141213] cursor-pointer"
+              aria-label="Close bag"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
         </div>
 
         <div className="flex-1 overflow-y-auto px-6 py-4">
           {items.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center py-12">
-              <ShoppingBag className="h-12 w-12 text-neutral-300 mb-4" />
-              <p className="font-serif text-2xl font-bold text-[#141213] mb-1">
+              <ShoppingBag className="h-11 w-11 text-neutral-300 mb-4" />
+              <p className="font-serif text-2xl font-bold text-[#141213] mb-1.5">
                 Your bag is empty
               </p>
-              <p className="text-[14px] text-[#524B4D] max-w-xs">
-                Explore ALIE's Pathani suits, Arbi thobes, and tailored kurtas to reserve your look.
+              <p className="text-[14px] text-[#524B4D] max-w-xs mb-6">
+                Add Pathani suits, kurtas, or Arbi thobes to send a pickup reservation on WhatsApp.
               </p>
+              <button
+                type="button"
+                onClick={onBrowseCatalog}
+                className="h-11 px-6 bg-[#141213] hover:bg-[#4B1E22] text-white text-[13px] font-semibold active:scale-[0.97] transition-[background-color,transform] duration-150 cursor-pointer"
+              >
+                Browse collections
+              </button>
             </div>
           ) : (
             <ul className="divide-y divide-neutral-200">
@@ -140,15 +161,15 @@ export default function CartDrawer({
           <div className="border-t border-neutral-200 px-6 py-5 bg-[#F5F2EE] space-y-4">
             <div className="space-y-1.5 text-[13.5px] tabular-nums">
               <div className="flex justify-between text-[#524B4D]">
-                <span>Total Sample MRP</span>
+                <span>Sample MRP total</span>
                 <span>₹{mrpTotal.toLocaleString('en-IN')}</span>
               </div>
               <div className="flex justify-between text-emerald-700 font-medium">
-                <span>Store Discount</span>
+                <span>Discount</span>
                 <span>−₹{savings.toLocaleString('en-IN')}</span>
               </div>
               <div className="flex justify-between font-bold text-[15.5px] text-[#141213] pt-2 border-t border-neutral-300/70">
-                <span>Estimated Total</span>
+                <span>Estimated total</span>
                 <span>₹{subtotal.toLocaleString('en-IN')}</span>
               </div>
             </div>
@@ -156,7 +177,7 @@ export default function CartDrawer({
             <div className="flex items-start gap-2.5 p-3 bg-amber-50 border border-amber-200 text-[12px] text-amber-950 rounded-sm">
               <Banknote className="h-4 w-4 shrink-0 mt-0.5 text-amber-700" />
               <span>
-                <strong>Reserve for Store Pickup (Cash Only):</strong> Sending your bag on WhatsApp does not charge you online. Pay in cash at Jogeshwari West.
+                <strong>Store pickup (cash only):</strong> Nothing is charged online. Reserve on WhatsApp and pay in cash at Jogeshwari West.
               </span>
             </div>
 
@@ -164,19 +185,11 @@ export default function CartDrawer({
               href={whatsappUrl}
               target="_blank"
               rel="noreferrer"
-              className="w-full h-12 bg-[#4B1E22] hover:bg-[#351417] text-white text-[12px] font-semibold tracking-[0.12em] uppercase inline-flex items-center justify-center gap-2 transition-colors"
+              className="w-full h-12 bg-[#4B1E22] hover:bg-[#351417] text-white text-[13.5px] font-semibold inline-flex items-center justify-center gap-2 active:scale-[0.98] transition-[background-color,transform] duration-150"
             >
               <MessageCircle className="h-4 w-4" />
-              Reserve via WhatsApp
+              Reserve on WhatsApp (₹{subtotal.toLocaleString('en-IN')})
             </a>
-
-            <button
-              type="button"
-              onClick={onClear}
-              className="w-full h-8 text-[11.5px] font-semibold text-[#524B4D] hover:text-[#141213] uppercase tracking-wider cursor-pointer"
-            >
-              Clear Bag
-            </button>
           </div>
         )}
       </aside>

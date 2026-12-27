@@ -7,16 +7,11 @@ export default function ReviewsSection() {
     <section id="reviews-section" className="bg-[#F5F2EE] py-16 sm:py-20 border-y border-neutral-200">
       <div className="max-w-[1380px] mx-auto px-4 sm:px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <div>
-            <p className="text-[12px] font-bold tracking-[0.18em] uppercase text-[#4B1E22] mb-2">
-              Verified Google Reviews
-            </p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#141213]">
-              Trusted by Customers Across Mumbai
-            </h2>
-          </div>
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#141213]">
+            Google reviews
+          </h2>
 
-          <div className="flex items-center gap-5 bg-[#FCFBFA] px-5 py-3.5 border border-neutral-200 shadow-[0_1px_2px_rgba(20,18,19,0.04)]">
+          <div className="flex items-center gap-5 bg-[#FCFBFA] px-5 py-3.5 shadow-[var(--shadow-card)]">
             <div className="text-center pr-5 border-r border-neutral-200 tabular-nums">
               <p className="font-serif text-4xl font-bold text-[#141213] leading-none">
                 {BUSINESS_INFO.rating.toFixed(1)}
@@ -29,9 +24,9 @@ export default function ReviewsSection() {
             </div>
             <div>
               <p className="text-[13.5px] font-semibold text-[#141213] tabular-nums">
-                {BUSINESS_INFO.totalReviews} Google Reviews
+                {BUSINESS_INFO.totalReviews} Google reviews
               </p>
-              <p className="text-[12px] text-[#524B4D]">100% 5-star ratings</p>
+              <p className="text-[12px] text-[#524B4D]">All 5-star ratings</p>
               <a
                 href={BUSINESS_INFO.mapsUrl}
                 target="_blank"
@@ -44,12 +39,11 @@ export default function ReviewsSection() {
           </div>
         </div>
 
-        {/* Highlighted Written Reviews */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
           {GOOGLE_REVIEWS.filter((r) => r.text).map((review) => (
             <article
               key={review.id}
-              className="bg-[#FCFBFA] border border-neutral-200 p-6 flex flex-col justify-between hover:border-[#4B1E22]/50 transition-colors shadow-[0_1px_2px_rgba(20,18,19,0.04)]"
+              className="bg-[#FCFBFA] border border-neutral-200 p-6 flex flex-col justify-between shadow-[var(--shadow-card)]"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
@@ -86,10 +80,9 @@ export default function ReviewsSection() {
           ))}
         </div>
 
-        {/* Rating-Only Verified Reviewers Strip */}
         <div className="bg-[#FCFBFA] border border-neutral-200 px-5 py-4 flex flex-wrap items-center gap-x-6 gap-y-2">
-          <span className="text-[11.5px] font-bold tracking-[0.12em] uppercase text-[#524B4D]">
-            Also rated 5.0★ by:
+          <span className="text-[12px] font-semibold text-[#524B4D]">
+            Also rated 5 stars by:
           </span>
           {GOOGLE_REVIEWS.filter((r) => !r.text).map((review) => (
             <div key={review.id} className="inline-flex items-center gap-1.5 text-[13px] text-[#141213]">

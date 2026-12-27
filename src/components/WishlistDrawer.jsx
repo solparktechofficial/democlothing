@@ -8,6 +8,7 @@ export default function WishlistDrawer({
   onClose,
   onRemove,
   onMoveToCart,
+  onBrowseCatalog,
 }) {
   useDialogA11y(isOpen, onClose)
 
@@ -22,13 +23,13 @@ export default function WishlistDrawer({
         role="dialog"
         aria-modal="true"
         aria-label="Wishlist"
-        className="animate-slide-in-right w-full max-w-md bg-[#FCFBFA] h-full flex flex-col shadow-[0_0_48px_rgba(20,18,19,0.22)]"
+        className="animate-slide-in-right w-full max-w-md bg-[#FCFBFA] h-full flex flex-col shadow-[var(--shadow-modal)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="px-6 h-16 border-b border-neutral-200 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Heart className="h-4 w-4 text-[#4B1E22] fill-[#4B1E22]" />
-            <h2 className="text-[13px] font-bold tracking-[0.12em] uppercase tabular-nums">
+            <h2 className="text-[14px] font-semibold tabular-nums">
               Wishlist ({products.length})
             </h2>
           </div>
@@ -45,13 +46,20 @@ export default function WishlistDrawer({
         <div className="flex-1 overflow-y-auto px-6 py-4">
           {products.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center py-12">
-              <Heart className="h-12 w-12 text-neutral-300 mb-4" />
-              <p className="font-serif text-2xl font-bold text-[#141213] mb-1">
-                No saved looks yet
+              <Heart className="h-11 w-11 text-neutral-300 mb-4" />
+              <p className="font-serif text-2xl font-bold text-[#141213] mb-1.5">
+                No saved items yet
               </p>
-              <p className="text-[14px] text-[#524B4D] max-w-xs">
-                Tap the heart icon on any Pathani suit, kurta, or thobe to save it here.
+              <p className="text-[14px] text-[#524B4D] max-w-xs mb-6">
+                Tap the heart icon on any Pathani suit, kurta, or thobe to keep it here for your shop visit.
               </p>
+              <button
+                type="button"
+                onClick={onBrowseCatalog}
+                className="h-11 px-6 bg-[#141213] hover:bg-[#4B1E22] text-white text-[13px] font-semibold active:scale-[0.97] transition-[background-color,transform] duration-150 cursor-pointer"
+              >
+                Browse collections
+              </button>
             </div>
           ) : (
             <ul className="divide-y divide-neutral-200">
@@ -86,10 +94,10 @@ export default function WishlistDrawer({
                     <button
                       type="button"
                       onClick={() => onMoveToCart(item)}
-                      className="mt-2.5 h-9 w-full border border-[#141213] hover:bg-[#141213] hover:text-white text-[11.5px] font-semibold tracking-[0.1em] uppercase inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                      className="mt-2.5 h-9 w-full border border-[#141213] hover:bg-[#141213] hover:text-white text-[12px] font-semibold inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition-[background-color,color,transform] duration-150 cursor-pointer"
                     >
                       <ShoppingBag className="h-3.5 w-3.5" />
-                      Move to Bag
+                      Move to bag
                     </button>
                   </div>
                 </li>

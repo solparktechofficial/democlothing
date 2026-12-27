@@ -19,7 +19,7 @@ export default function ProductCard({
 
   return (
     <article className="group flex flex-col bg-[#FCFBFA]">
-      {/* Image Frame (3:4 vertical catalog proportion) */}
+      {/* Image Frame */}
       <div className="relative aspect-[3/4] bg-[#F2EFEA] overflow-hidden mb-3">
         <img
           src={product.image}
@@ -31,21 +31,19 @@ export default function ProductCard({
             ...(product.imageFilter ? { filter: product.imageFilter } : {}),
             ...(product.objectPosition ? { objectPosition: product.objectPosition } : {}),
           }}
-          className="w-full h-full object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 cursor-pointer"
+          className="w-full h-full object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.03] cursor-pointer"
         />
 
-        {/* Top-left badge */}
         {product.badge && (
-          <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#141213]/88 text-white text-[11px] font-semibold tracking-[0.1em] uppercase">
+          <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#141213]/88 text-white text-[11px] font-medium">
             {product.badge}
           </span>
         )}
 
-        {/* Top-right wishlist button (44×44 touch target) */}
         <button
           type="button"
           onClick={() => onToggleWishlist(product.id)}
-          className="absolute top-2 right-2 h-11 w-11 rounded-full bg-[#FCFBFA]/95 hover:bg-white shadow-[0_2px_8px_rgba(20,18,19,0.12)] flex items-center justify-center transition-transform active:scale-95 cursor-pointer"
+          className="absolute top-2 right-2 h-11 w-11 rounded-full bg-[#FCFBFA]/95 hover:bg-white shadow-[var(--shadow-card)] flex items-center justify-center active:scale-[0.94] transition-transform duration-150 cursor-pointer"
           aria-label={isWishlisted ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
         >
           <Heart
@@ -55,30 +53,29 @@ export default function ProductCard({
           />
         </button>
 
-        {/* Rating pill */}
-        <div className="absolute bottom-3 left-3 inline-flex items-center gap-1 px-2 py-0.5 bg-[#FCFBFA]/95 text-[11px] font-semibold text-[#141213] tabular-nums rounded-sm">
+        <div className="absolute bottom-3 left-3 inline-flex items-center gap-1 px-2 py-0.5 bg-[#FCFBFA]/95 text-[11.5px] font-semibold text-[#141213] tabular-nums rounded-sm">
           <span>{product.rating.toFixed(1)}</span>
           <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
         </div>
 
         {/* Desktop Hover & Keyboard Focus Quick Actions */}
-        <div className="hidden lg:flex absolute inset-x-0 bottom-0 p-3 translate-y-full group-hover:translate-y-0 group-focus-within:translate-y-0 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] bg-gradient-to-t from-black/65 via-black/30 to-transparent gap-2">
+        <div className="hidden lg:flex absolute inset-x-0 bottom-0 p-3 translate-y-full group-hover:translate-y-0 group-focus-within:translate-y-0 transition-transform duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] bg-gradient-to-t from-black/65 via-black/30 to-transparent gap-2">
           <button
             type="button"
             onClick={handleQuickAdd}
-            className={`flex-1 h-10 text-[11px] font-semibold tracking-[0.1em] uppercase inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+            className={`flex-1 h-10 text-[12.5px] font-semibold inline-flex items-center justify-center gap-1.5 active:scale-[0.97] transition-[background-color,color,transform] duration-150 cursor-pointer ${
               justAdded
                 ? 'bg-emerald-700 text-white'
                 : 'bg-[#FCFBFA] hover:bg-[#4B1E22] text-[#141213] hover:text-white'
             }`}
           >
             {justAdded ? <Check className="h-3.5 w-3.5" /> : <ShoppingBag className="h-3.5 w-3.5" />}
-            <span>{justAdded ? 'Added' : 'Add to Bag'}</span>
+            <span>{justAdded ? 'Added' : 'Add to bag'}</span>
           </button>
           <button
             type="button"
             onClick={() => onQuickView(product)}
-            className="h-10 w-10 bg-[#FCFBFA] hover:bg-[#141213] text-[#141213] hover:text-white inline-flex items-center justify-center transition-colors cursor-pointer"
+            className="h-10 w-10 bg-[#FCFBFA] hover:bg-[#141213] text-[#141213] hover:text-white inline-flex items-center justify-center active:scale-[0.95] transition-[background-color,color,transform] duration-150 cursor-pointer"
             aria-label={`Quick view ${product.name}`}
           >
             <Eye className="h-4 w-4" />
@@ -89,10 +86,10 @@ export default function ProductCard({
       {/* Product Metadata */}
       <div className="flex flex-col gap-1 flex-1">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[11px] font-bold tracking-[0.12em] uppercase text-[#4B1E22]">
+          <span className="text-[11.5px] font-semibold text-[#4B1E22]">
             {product.brand}
           </span>
-          <span className="inline-flex items-center gap-1.5 text-[11px] text-[#524B4D]">
+          <span className="inline-flex items-center gap-1.5 text-[11.5px] text-[#524B4D]">
             <span
               className="h-2.5 w-2.5 rounded-full border border-neutral-300"
               style={{ backgroundColor: product.colorHex }}
@@ -120,20 +117,20 @@ export default function ProductCard({
           <span className="text-[12.5px] text-[#665E60] line-through">
             ₹{product.mrp.toLocaleString('en-IN')}
           </span>
-          <span className="text-[11.5px] font-semibold text-emerald-700">
-            ({discountPct}% OFF)
+          <span className="text-[12px] font-medium text-emerald-700">
+            {discountPct}% off
           </span>
         </div>
 
-        {/* Always-Visible Touch / Mobile Action Bar (fixes Sev 3 hover-only issue) */}
+        {/* Always-Visible Touch / Mobile Actions */}
         <div className="flex lg:hidden gap-2 mt-3 pt-1">
           <button
             type="button"
             onClick={handleQuickAdd}
-            className={`flex-1 h-10 text-[11.5px] font-semibold tracking-[0.08em] uppercase inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+            className={`flex-1 h-10 text-[12.5px] font-semibold inline-flex items-center justify-center gap-1.5 active:scale-[0.97] transition-[background-color,transform] duration-150 cursor-pointer ${
               justAdded
                 ? 'bg-emerald-700 text-white'
-                : 'bg-[#141213] text-white active:bg-[#4B1E22]'
+                : 'bg-[#141213] text-white'
             }`}
           >
             {justAdded ? <Check className="h-3.5 w-3.5" /> : <ShoppingBag className="h-3.5 w-3.5" />}
@@ -142,7 +139,7 @@ export default function ProductCard({
           <button
             type="button"
             onClick={() => onQuickView(product)}
-            className="h-10 px-3 border border-neutral-300 text-[#141213] text-[11.5px] font-semibold hover:border-[#4B1E22] cursor-pointer"
+            className="h-10 px-3 border border-neutral-300 text-[#141213] text-[12.5px] font-medium hover:border-[#4B1E22] active:scale-[0.97] transition-transform duration-150 cursor-pointer"
           >
             Sizes
           </button>

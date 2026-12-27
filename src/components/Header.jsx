@@ -51,16 +51,16 @@ export default function Header({
   return (
     <header className="sticky top-0 z-40 bg-[#FCFBFA]/98 backdrop-blur-md border-b border-neutral-200">
       {/* Top Utility Bar */}
-      <div className="bg-[#141213] text-white text-[12px] tracking-wide">
+      <div className="bg-[#141213] text-white text-[12px]">
         <div className="max-w-[1380px] mx-auto px-4 sm:px-6 h-9 flex items-center justify-between gap-4">
           <div className="flex items-center gap-4 min-w-0">
             <span className="inline-flex items-center gap-1.5 text-amber-300 font-medium shrink-0 tabular-nums">
               <Star className="h-3.5 w-3.5 fill-amber-300 text-amber-300" />
-              {BUSINESS_INFO.rating.toFixed(1)} · {BUSINESS_INFO.totalReviews} Google Reviews
+              {BUSINESS_INFO.rating.toFixed(1)} ({BUSINESS_INFO.totalReviews} Google reviews)
             </span>
             <span className="hidden md:inline text-white/30">|</span>
             <span className="hidden md:inline truncate text-neutral-200">
-              Manufacturer &amp; Retailer · Custom Tailoring in Mumbai
+              Open daily in Jogeshwari West, Mumbai
             </span>
           </div>
           <div className="flex items-center gap-4 shrink-0">
@@ -78,7 +78,7 @@ export default function Header({
               className="hidden sm:inline-flex items-center gap-1 text-neutral-100 hover:text-white transition-colors cursor-pointer"
             >
               <MapPin className="h-3.5 w-3.5" />
-              <span>Jogeshwari West</span>
+              <span>Directions</span>
             </button>
           </div>
         </div>
@@ -116,14 +116,15 @@ export default function Header({
             <Search className="h-4 w-4 text-[#665E60] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
+              aria-label="Search clothing"
               value={searchQuery}
               onFocus={() => setSearchFocused(true)}
               onChange={(e) => {
                 onSearchChange(e.target.value)
                 setSearchFocused(true)
               }}
-              placeholder="Search Pathani suits, kurtas, Arbi thobes, oversized tees..."
-              className="w-full h-10 pl-10 pr-9 rounded-full bg-[#F2EFEA] border border-transparent focus:border-[#4B1E22] focus:bg-white text-[13.5px] outline-none transition-all placeholder:text-[#665E60]"
+              placeholder="Search Pathani suits, kurtas, Arbi thobes..."
+              className="w-full h-10 pl-10 pr-9 rounded-full bg-[#F2EFEA] border border-transparent focus:border-[#4B1E22] focus:bg-white text-[13.5px] outline-none transition-[background-color,border-color,box-shadow] duration-150 placeholder:text-[#665E60]"
             />
             {searchQuery && (
               <button
@@ -138,10 +139,10 @@ export default function Header({
           </div>
 
           {searchFocused && searchQuery.trim().length > 0 && (
-            <div className="absolute left-0 right-0 top-12 bg-[#FCFBFA] border border-neutral-200 rounded-md shadow-[0_16px_32px_rgba(20,18,19,0.12)] overflow-hidden z-50">
+            <div className="absolute left-0 right-0 top-12 bg-[#FCFBFA] rounded-md shadow-[var(--shadow-float)] overflow-hidden z-50">
               {searchResults.length === 0 ? (
                 <div className="p-4 text-center text-sm text-[#524B4D]">
-                  No styles found for "{searchQuery}". Try "Pathani", "Kurta", or "Thobe".
+                  No styles found for "{searchQuery}". Try Pathani, kurta, or thobe.
                 </div>
               ) : (
                 <ul className="divide-y divide-neutral-100 max-h-80 overflow-y-auto">
@@ -183,16 +184,16 @@ export default function Header({
           <button
             type="button"
             onClick={onNavigateStore}
-            className="hidden xl:inline-flex items-center gap-1.5 h-10 px-3 text-[12px] font-semibold text-[#2B2627] hover:text-[#4B1E22] transition-colors cursor-pointer"
+            className="hidden xl:inline-flex items-center gap-1.5 h-10 px-3 text-[13px] font-medium text-[#2B2627] hover:text-[#4B1E22] transition-colors cursor-pointer"
           >
             <MapPin className="h-4 w-4" />
-            <span>Visit Store</span>
+            <span>Visit shop</span>
           </button>
 
           <button
             type="button"
             onClick={onOpenWishlist}
-            className="relative h-11 w-11 flex items-center justify-center text-[#141213] hover:text-[#4B1E22] transition-colors cursor-pointer"
+            className="relative h-11 w-11 flex items-center justify-center text-[#141213] hover:text-[#4B1E22] active:scale-[0.95] transition-[color,transform] duration-150 cursor-pointer"
             aria-label={`Wishlist (${wishlistCount} saved)`}
           >
             <Heart className="h-5 w-5" />
@@ -206,13 +207,11 @@ export default function Header({
           <button
             type="button"
             onClick={onOpenCart}
-            className="relative inline-flex items-center gap-2 h-11 px-2.5 sm:px-3.5 text-[#141213] hover:text-[#4B1E22] transition-colors cursor-pointer"
-            aria-label={`Shopping Bag (${cartCount} items)`}
+            className="relative inline-flex items-center gap-2 h-11 px-2.5 sm:px-3.5 text-[#141213] hover:text-[#4B1E22] active:scale-[0.96] transition-[color,transform] duration-150 cursor-pointer"
+            aria-label={`Shopping bag (${cartCount} items)`}
           >
             <ShoppingBag className="h-5 w-5" />
-            <span className="hidden sm:inline text-[12px] font-semibold tracking-wider uppercase">
-              Bag
-            </span>
+            <span className="hidden sm:inline text-[13px] font-semibold">Bag</span>
             {cartCount > 0 && (
               <span
                 className={`h-5 min-w-[20px] px-1.5 rounded-full bg-[#141213] text-white text-[11px] font-bold flex items-center justify-center tabular-nums ${
@@ -232,15 +231,16 @@ export default function Header({
           <Search className="h-4 w-4 text-[#665E60] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
+            aria-label="Search clothing"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Search Pathani, kurtas, thobes..."
+            placeholder="Search Pathani suits, kurtas, thobes..."
             className="w-full h-10 pl-10 pr-4 rounded-full bg-[#F2EFEA] text-[14px] outline-none focus:bg-white focus:border focus:border-[#4B1E22]"
           />
         </div>
       </div>
 
-      {/* Desktop Category Mega-Navigation Strip */}
+      {/* Desktop Category Navigation (sentence case) */}
       <nav aria-label="Primary categories" className="hidden lg:block border-t border-neutral-100 bg-[#FCFBFA]">
         <div className="max-w-[1380px] mx-auto px-6 h-11 flex items-center justify-between">
           <ul className="flex items-center gap-6 xl:gap-7">
@@ -252,9 +252,9 @@ export default function Header({
                     type="button"
                     onClick={() => scrollToCatalog(cat.id)}
                     aria-current={isActive ? 'true' : undefined}
-                    className={`h-11 inline-flex items-center text-[12px] font-semibold tracking-[0.08em] border-b-2 transition-colors cursor-pointer ${
+                    className={`h-11 inline-flex items-center text-[13px] font-medium border-b-2 transition-colors cursor-pointer ${
                       isActive || (!activeSection && activeCategory === cat.id)
-                        ? 'border-[#4B1E22] text-[#4B1E22]'
+                        ? 'border-[#4B1E22] text-[#4B1E22] font-semibold'
                         : 'border-transparent text-[#2B2627] hover:text-[#4B1E22]'
                     }`}
                   >
@@ -267,13 +267,13 @@ export default function Header({
               <a
                 href="#reviews-section"
                 aria-current={activeSection === 'reviews' ? 'location' : undefined}
-                className={`h-11 inline-flex items-center text-[12px] font-semibold tracking-[0.08em] border-b-2 transition-colors ${
+                className={`h-11 inline-flex items-center text-[13px] font-medium border-b-2 transition-colors ${
                   activeSection === 'reviews'
-                    ? 'border-[#4B1E22] text-[#4B1E22]'
+                    ? 'border-[#4B1E22] text-[#4B1E22] font-semibold'
                     : 'border-transparent text-[#2B2627] hover:text-[#4B1E22]'
                 }`}
               >
-                REVIEWS
+                Reviews
               </a>
             </li>
             <li>
@@ -281,41 +281,41 @@ export default function Header({
                 type="button"
                 onClick={onNavigateStore}
                 aria-current={activeSection === 'store' ? 'location' : undefined}
-                className={`h-11 inline-flex items-center text-[12px] font-semibold tracking-[0.08em] border-b-2 transition-colors cursor-pointer ${
+                className={`h-11 inline-flex items-center text-[13px] font-medium border-b-2 transition-colors cursor-pointer ${
                   activeSection === 'store'
-                    ? 'border-[#4B1E22] text-[#4B1E22]'
+                    ? 'border-[#4B1E22] text-[#4B1E22] font-semibold'
                     : 'border-transparent text-[#2B2627] hover:text-[#4B1E22]'
                 }`}
               >
-                STORE &amp; HOURS
+                Store and hours
               </button>
             </li>
           </ul>
 
           <a
             href={`https://wa.me/${BUSINESS_INFO.phoneRaw}?text=${encodeURIComponent(
-              'Hello ALIE! I would like to inquire about your latest Pathani Suits & custom tailoring.'
+              'Hello ALIE! I would like to ask about your latest Pathani suits and custom tailoring.'
             )}`}
             target="_blank"
             rel="noreferrer"
-            className="text-[12px] font-semibold tracking-[0.06em] uppercase text-[#4B1E22] hover:underline"
+            className="text-[13px] font-semibold text-[#4B1E22] hover:underline underline-offset-4"
           >
-            WhatsApp Stylist →
+            Message on WhatsApp
           </a>
         </div>
       </nav>
 
       {/* Mobile Menu Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-neutral-200 bg-[#FCFBFA] px-4 py-3 shadow-lg">
+        <div className="lg:hidden border-t border-neutral-200 bg-[#FCFBFA] px-4 py-3 shadow-[var(--shadow-float)]">
           <ul className="flex flex-col divide-y divide-neutral-100">
             {CATEGORIES.map((cat) => (
               <li key={cat.id}>
                 <button
                   type="button"
                   onClick={() => scrollToCatalog(cat.id)}
-                  className={`w-full py-3.5 text-left text-[13px] font-semibold tracking-[0.08em] ${
-                    activeCategory === cat.id ? 'text-[#4B1E22]' : 'text-[#141213]'
+                  className={`w-full py-3.5 text-left text-[14px] font-medium ${
+                    activeCategory === cat.id ? 'text-[#4B1E22] font-semibold' : 'text-[#141213]'
                   }`}
                 >
                   {cat.label}
@@ -326,9 +326,9 @@ export default function Header({
               <a
                 href="#reviews-section"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block w-full py-3.5 text-left text-[13px] font-semibold tracking-[0.08em] text-[#141213]"
+                className="block w-full py-3.5 text-left text-[14px] font-medium text-[#141213]"
               >
-                REVIEWS
+                Reviews
               </a>
             </li>
             <li>
@@ -338,9 +338,9 @@ export default function Header({
                   setMobileMenuOpen(false)
                   onNavigateStore()
                 }}
-                className="w-full py-3.5 text-left text-[13px] font-semibold tracking-[0.08em] text-[#141213]"
+                className="w-full py-3.5 text-left text-[14px] font-medium text-[#141213]"
               >
-                STORE &amp; HOURS
+                Store and hours
               </button>
             </li>
           </ul>

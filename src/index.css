@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --color-alie-surface: #FCFBFA;
+  --color-alie-bg: #F5F2EE;
+  --color-alie-ink: #141213;
+  --color-alie-muted: #524B4D;
+  --color-alie-subtle: #665E60;
+  --color-alie-maroon: #4B1E22;
+  --color-alie-maroon-dark: #351417;
+  --color-alie-maroon-light: #6E2E35;
+  --color-alie-gold: #B88E41;
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-card: 0 1px 2px rgba(20, 18, 19, 0.04), 0 4px 12px rgba(20, 18, 19, 0.04);
+  --shadow-float: 0 4px 10px rgba(20, 18, 19, 0.08), 0 16px 32px rgba(20, 18, 19, 0.08);
+  --shadow-modal: 0 8px 20px rgba(20, 18, 19, 0.14), 0 28px 60px rgba(20, 18, 19, 0.18);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-alie-surface);
+    color: var(--color-alie-ink);
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #4B1E22;
+    outline-offset: 2px;
+  }
+
+  /* Warm subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F5F2EE;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #C4BCBA;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #4B1E22;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom Editorial Motion Keyframes */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0.6;
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes toastPop {
+  from {
+    opacity: 0;
+    transform: translate3d(-50%, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes badgePulse {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.28); }
+  100% { transform: scale(1); }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.65s var(--ease-editorial) both;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.36s var(--ease-editorial) both;
+}
+
+.animate-modal-pop {
+  animation: modalPop 0.32s var(--ease-editorial) both;
+}
+
+.animate-toast-pop {
+  animation: toastPop 0.28s var(--ease-editorial) both;
+}
+
+.animate-badge-pulse {
+  animation: badgePulse 0.38s var(--ease-editorial);
+}
+
+/* Scroll reveal helper */
+.reveal-section {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.65s var(--ease-editorial), transform 0.65s var(--ease-editorial);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Accessibility: honor reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up,
+  .animate-slide-in-right,
+  .animate-modal-pop,
+  .animate-toast-pop,
+  .animate-badge-pulse {
+    animation: none !important;
+  }
+  .reveal-section {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

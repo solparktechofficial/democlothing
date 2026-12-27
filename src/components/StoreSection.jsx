@@ -25,7 +25,7 @@ export default function StoreSection() {
           <div className="lg:col-span-5 flex flex-col gap-6">
             <div className="relative overflow-hidden aspect-[4/3] bg-[#141213]">
               <img
-                src="/images/storefront-showcase.webp"
+                src="./images/storefront-showcase.webp"
                 alt="ALIE shop interior in Jogeshwari West"
                 loading="lazy"
                 decoding="async"

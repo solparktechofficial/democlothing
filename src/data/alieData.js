@@ -139,7 +139,7 @@ export const HERO_SLIDES = [
     cta: "Shop Pathani suits",
     categoryTarget: "pathani",
     secondaryCta: "Visit shop",
-    image: "/images/hero-pathani.webp",
+    image: "./images/hero-pathani.webp",
   },
   {
     id: "arbi-thobes",
@@ -150,7 +150,7 @@ export const HERO_SLIDES = [
     cta: "Shop Arbi thobes",
     categoryTarget: "thobes",
     secondaryCta: "Book a fitting",
-    image: "/images/hero-thobe.webp",
+    image: "./images/hero-thobe.webp",
   },
   {
     id: "custom-tailoring",
@@ -161,7 +161,7 @@ export const HERO_SLIDES = [
     cta: "See custom options",
     categoryTarget: "bespoke",
     secondaryCta: "Call +91 7900046467",
-    image: "/images/hero-bespoke.webp",
+    image: "./images/hero-bespoke.webp",
   },
 ];
 
@@ -170,28 +170,28 @@ export const SHOP_BY_CATEGORY_CARDS = [
     id: "pathani",
     title: "Pathani suits",
     subtitle: "Plain and festive",
-    image: "/images/prod-pathani-black.webp",
+    image: "./images/prod-pathani-black.webp",
     count: "12+ styles",
   },
   {
     id: "kurtas",
     title: "Tailored kurtas",
     subtitle: "Daily and occasion",
-    image: "/images/prod-kurta-cream.webp",
+    image: "./images/prod-kurta-cream.webp",
     count: "8+ styles",
   },
   {
     id: "thobes",
     title: "Arbi thobes",
     subtitle: "Relaxed straight fit",
-    image: "/images/prod-thobe-white.webp",
+    image: "./images/prod-thobe-white.webp",
     count: "6+ styles",
   },
   {
     id: "contemporary",
     title: "Oversized tees",
     subtitle: "240 GSM cotton",
-    image: "/images/prod-tee-oversized.webp",
+    image: "./images/prod-tee-oversized.webp",
     count: "5+ styles",
   },
 ];
@@ -210,7 +210,7 @@ export const PRODUCTS = [
     badge: "Best seller",
     rating: 5.0,
     sizes: ["S", "M", "L", "XL", "XXL", "Custom"],
-    image: "/images/prod-pathani-black.webp",
+    image: "./images/prod-pathani-black.webp",
     description:
       "Plain jet-black Pathani suit with a crisp shirt collar, matte buttons, and cuffed sleeves. Stitched in-house for regular wear.",
   },
@@ -227,7 +227,7 @@ export const PRODUCTS = [
     badge: "New arrival",
     rating: 5.0,
     sizes: ["S", "M", "L", "XL", "XXL", "Custom"],
-    image: "/images/prod-pathani-olive.webp",
+    image: "./images/prod-pathani-olive.webp",
     description:
       "Olive-brown collared Pathani suit in a light cotton-linen weave. Works well for Friday prayers, dinners, and family gatherings.",
   },
@@ -244,7 +244,7 @@ export const PRODUCTS = [
     badge: "Festive",
     rating: 5.0,
     sizes: ["S", "M", "L", "XL", "XXL", "Custom"],
-    image: "/images/prod-pathani-teal.webp",
+    image: "./images/prod-pathani-teal.webp",
     description:
       "Dark teal-green Pathani suit with neat placket stitching and a slight sheen. Wears well with Peshawari sandals.",
   },
@@ -261,7 +261,7 @@ export const PRODUCTS = [
     badge: "Popular",
     rating: 5.0,
     sizes: ["S", "M", "L", "XL", "XXL", "Custom"],
-    image: "/images/prod-kurta-cream.webp",
+    image: "./images/prod-kurta-cream.webp",
     description:
       "Straight-cut cream kurta with matching collar stitching. Easy to wear on Fridays or family functions.",
   },
@@ -278,7 +278,7 @@ export const PRODUCTS = [
     badge: "In-house",
     rating: 5.0,
     sizes: ["54", "56", "58", "60", "62", "Custom"],
-    image: "/images/prod-thobe-white.webp",
+    image: "./images/prod-thobe-white.webp",
     description:
       "White Arbi thobe that hangs straight, resists wrinkles, and holds a crisp mandarin collar. Available off the rack or custom-length.",
   },
@@ -295,7 +295,7 @@ export const PRODUCTS = [
     badge: "Everyday",
     rating: 4.9,
     sizes: ["S", "M", "L", "XL", "XXL"],
-    image: "/images/prod-tee-oversized.webp",
+    image: "./images/prod-tee-oversized.webp",
     description:
       "Drop-shoulder oversized t-shirt with a loose everyday fit in thick 240 GSM cotton.",
   },
@@ -312,7 +312,7 @@ export const PRODUCTS = [
     badge: "Made to measure",
     rating: 5.0,
     sizes: ["Custom"],
-    image: "/images/hero-bespoke.webp",
+    image: "./images/hero-bespoke.webp",
     description:
       "Custom Pathani suit stitched to your exact measurements at our Amrut Nagar shop. Pick your fabric, collar, placket, and cuff finish.",
   },
@@ -329,7 +329,7 @@ export const PRODUCTS = [
     badge: "Limited",
     rating: 5.0,
     sizes: ["54", "56", "58", "60", "62", "Custom"],
-    image: "/images/hero-thobe.webp",
+    image: "./images/hero-thobe.webp",
     objectPosition: "72% top",
     description:
       "Warm ivory Arbi thobe with matching placket stitching and neat cuffs. Made for Eid, weddings, and Friday prayers.",

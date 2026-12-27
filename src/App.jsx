@@ -435,7 +435,7 @@ export default function App() {
         {/* Custom tailoring banner */}
         <section className="relative bg-[#1B1112] text-white overflow-hidden">
           <img
-            src="/images/hero-bespoke.webp"
+            src="./images/hero-bespoke.webp"
             alt="Fabric cutting table at ALIE"
             loading="lazy"
             decoding="async"

@@ -25,6 +25,7 @@ import {
   PRODUCTS,
   BUSINESS_INFO,
 } from './data/alieData'
+import { trackDemoEvent } from './utils/demoMetrics'
 
 export default function App() {
   const [activeCategory, setActiveCategory] = useState('all')
@@ -100,29 +101,38 @@ export default function App() {
     })
   }
 
-  const addToCart = (product, size) => {
+  const addToCart = (product, size, qty = 1, unitPriceOverride = null) => {
     const chosenSize = size || product.sizes[0]
     setCart((prev) => {
       const idx = prev.findIndex(
-        (item) => item.id === product.id && item.size === chosenSize
+        (item) =>
+          item.id === product.id &&
+          item.size === chosenSize &&
+          (item.unitPriceOverride ?? null) === (unitPriceOverride ?? null)
       )
       if (idx > -1) {
         const next = [...prev]
-        next[idx] = { ...next[idx], qty: next[idx].qty + 1 }
+        next[idx] = { ...next[idx], qty: next[idx].qty + qty }
         return next
       }
-      return [...prev, { ...product, size: chosenSize, qty: 1 }]
+      return [...prev, { ...product, size: chosenSize, qty, unitPriceOverride }]
     })
     setCartPulse(true)
     setTimeout(() => setCartPulse(false), 380)
-    showToast(`Added ${product.name} (${chosenSize})`)
+    showToast(
+      qty > 1
+        ? `Added ${qty}× ${product.name} (${chosenSize})`
+        : `Added ${product.name} (${chosenSize})`
+    )
   }
 
-  const updateCartQty = (id, size, delta) => {
+  const updateCartQty = (id, size, delta, unitPriceOverride = null) => {
     setCart((prev) =>
       prev
         .map((item) =>
-          item.id === id && item.size === size
+          item.id === id &&
+          item.size === size &&
+          (item.unitPriceOverride ?? null) === (unitPriceOverride ?? null)
             ? { ...item, qty: item.qty + delta }
             : item
         )
@@ -130,13 +140,32 @@ export default function App() {
     )
   }
 
-  const removeFromCart = (id, size) => {
+  const removeFromCart = (id, size, unitPriceOverride = null) => {
     const snapshot = cart
-    const removedItem = cart.find((i) => i.id === id && i.size === size)
-    setCart((prev) => prev.filter((item) => !(item.id === id && item.size === size)))
+    const removedItem = cart.find(
+      (i) =>
+        i.id === id &&
+        i.size === size &&
+        (i.unitPriceOverride ?? null) === (unitPriceOverride ?? null)
+    )
+    setCart((prev) =>
+      prev.filter(
+        (item) =>
+          !(
+            item.id === id &&
+            item.size === size &&
+            (item.unitPriceOverride ?? null) === (unitPriceOverride ?? null)
+          )
+      )
+    )
     if (removedItem) {
       showToast(`Removed ${removedItem.name}`, () => setCart(snapshot))
     }
+  }
+
+  const openQuickView = (product) => {
+    setQuickViewProduct(product)
+    trackDemoEvent('product_view', { productId: product.id })
   }
 
   const clearCart = () => {
@@ -205,7 +234,7 @@ export default function App() {
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         searchResults={searchResults}
-        onSelectProduct={setQuickViewProduct}
+        onSelectProduct={openQuickView}
         wishlistCount={wishlist.length}
         cartCount={totalBagCount}
         cartPulse={cartPulse}
@@ -425,7 +454,7 @@ export default function App() {
                   isWishlisted={wishlist.includes(product.id)}
                   onToggleWishlist={toggleWishlist}
                   onAddToCart={addToCart}
-                  onQuickView={setQuickViewProduct}
+                  onQuickView={openQuickView}
                 />
               ))}
             </div>
@@ -497,7 +526,9 @@ export default function App() {
       <CartDrawer
         isOpen={cartOpen}
         items={cart}
+        allProducts={PRODUCTS}
         onClose={() => setCartOpen(false)}
+        onAddToCart={addToCart}
         onUpdateQty={updateCartQty}
         onRemove={removeFromCart}
         onClear={clearCart}

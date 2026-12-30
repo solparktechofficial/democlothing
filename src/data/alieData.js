@@ -196,6 +196,22 @@ export const SHOP_BY_CATEGORY_CARDS = [
   },
 ];
 
+export const OFFER_CONFIG = {
+  isDemoOffer: true,
+  bundleThreshold: 4000,
+  bundleDiscountPct: 10,
+  bundleLabel: "10% bundle discount",
+  packs: [
+    { qty: 1, label: "1 pc", discountPct: 0, badge: "" },
+    { qty: 2, label: "2 pcs", discountPct: 5, badge: "Save 5%" },
+    { qty: 3, label: "3 pcs", discountPct: 10, badge: "Save 10%" },
+  ],
+  postReserveOffer: {
+    productId: "alie-ct-01",
+    offerPrice: 699,
+  },
+};
+
 export const PRODUCTS = [
   {
     id: "alie-ps-01",
@@ -211,6 +227,11 @@ export const PRODUCTS = [
     rating: 5.0,
     sizes: ["S", "M", "L", "XL", "XXL", "Custom"],
     image: "./images/prod-pathani-black.webp",
+    benefits: [
+      "Heavy cotton twill holds a clean collar shape",
+      "Matte tonal buttons and cuffed sleeves",
+      "Available off the rack or stitched to measure",
+    ],
     description:
       "Plain jet-black Pathani suit with a crisp shirt collar, matte buttons, and cuffed sleeves. Stitched in-house for regular wear.",
   },
@@ -228,6 +249,11 @@ export const PRODUCTS = [
     rating: 5.0,
     sizes: ["S", "M", "L", "XL", "XXL", "Custom"],
     image: "./images/prod-pathani-olive.webp",
+    benefits: [
+      "Light cotton-linen weave stays cool in Mumbai heat",
+      "Straight relaxed cut for Friday prayers and dinners",
+      "Custom sleeve and shoulder fitting at the shop",
+    ],
     description:
       "Olive-brown collared Pathani suit in a light cotton-linen weave. Works well for Friday prayers, dinners, and family gatherings.",
   },
@@ -245,6 +271,11 @@ export const PRODUCTS = [
     rating: 5.0,
     sizes: ["S", "M", "L", "XL", "XXL", "Custom"],
     image: "./images/prod-pathani-teal.webp",
+    benefits: [
+      "Satin cotton with a subtle festive sheen",
+      "Neat placket stitching built for repeat wear",
+      "Pairs easily with Peshawari sandals",
+    ],
     description:
       "Dark teal-green Pathani suit with neat placket stitching and a slight sheen. Wears well with Peshawari sandals.",
   },
@@ -262,6 +293,11 @@ export const PRODUCTS = [
     rating: 5.0,
     sizes: ["S", "M", "L", "XL", "XXL", "Custom"],
     image: "./images/prod-kurta-cream.webp",
+    benefits: [
+      "Soft combed cotton comfortable for full-day wear",
+      "Clean straight cut with matching collar stitching",
+      "Works for Fridays, Eid, and family functions",
+    ],
     description:
       "Straight-cut cream kurta with matching collar stitching. Easy to wear on Fridays or family functions.",
   },
@@ -279,6 +315,11 @@ export const PRODUCTS = [
     rating: 5.0,
     sizes: ["54", "56", "58", "60", "62", "Custom"],
     image: "./images/prod-thobe-white.webp",
+    benefits: [
+      "Wrinkle-resistant Saudi-finish fabric drape",
+      "Crisp mandarin collar and concealed placket",
+      "Lengths 54–62 ready, custom lengths stitched in-store",
+    ],
     description:
       "White Arbi thobe that hangs straight, resists wrinkles, and holds a crisp mandarin collar. Available off the rack or custom-length.",
   },
@@ -296,6 +337,11 @@ export const PRODUCTS = [
     rating: 4.9,
     sizes: ["S", "M", "L", "XL", "XXL"],
     image: "./images/prod-tee-oversized.webp",
+    benefits: [
+      "Thick 240 GSM cotton resists shrinking and twisting",
+      "Relaxed drop-shoulder everyday fit",
+      "Easy add-on to unlock the ₹4,000 bundle discount",
+    ],
     description:
       "Drop-shoulder oversized t-shirt with a loose everyday fit in thick 240 GSM cotton.",
   },
@@ -313,6 +359,11 @@ export const PRODUCTS = [
     rating: 5.0,
     sizes: ["Custom"],
     image: "./images/hero-bespoke.webp",
+    benefits: [
+      "Choose from 20+ fabrics directly at the shop",
+      "Measured for your shoulder, length, collar, and cuff",
+      "Confirm stitching turnaround with us on WhatsApp",
+    ],
     description:
       "Custom Pathani suit stitched to your exact measurements at our Amrut Nagar shop. Pick your fabric, collar, placket, and cuff finish.",
   },
@@ -331,6 +382,11 @@ export const PRODUCTS = [
     sizes: ["54", "56", "58", "60", "62", "Custom"],
     image: "./images/hero-thobe.webp",
     objectPosition: "72% top",
+    benefits: [
+      "Matte crepe fabric with tonal placket embroidery",
+      "Neat tailored cuffs for Eid and wedding wear",
+      "Available off the rack or custom-length at the shop",
+    ],
     description:
       "Warm ivory Arbi thobe with matching placket stitching and neat cuffs. Made for Eid, weddings, and Friday prayers.",
   },
